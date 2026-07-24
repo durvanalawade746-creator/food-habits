@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthy Food Habits | Complete Guide to Mindful & Balanced Eating</title>
+  <meta name="description" content="Discover healthy Indian food habits, personalized water reminders, weekly meal planner, delicious recipes, BMI calculator, and interactive food quizzes.">
+  <meta name="keywords" content="healthy food, Indian food recipes, water reminder, meal planner, BMI calculator, food quiz, nutrition, balanced diet">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Animation Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="spinner-container">
+      <div class="leaf-spinner">
+        <i class="fa-solid fa-leaf"></i>
+      </div>
+      <p class="loading-text">Nourishing Your Mind & Body...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Navigation Bar -->
+  <header id="header" class="navbar-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-bowl-food"></i>
+        </div>
+        <span class="logo-text">Healthy<span>Food</span>Habits</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="#about" class="nav-link"><i class="fa-solid fa-seedling"></i> About</a></li>
+          <li><a href="#water-reminder" class="nav-link"><i class="fa-solid fa-glass-water"></i> Water Tracker</a></li>
+          <li><a href="#meal-planner" class="nav-link"><i class="fa-solid fa-calendar-days"></i> Meal Planner</a></li>
+          <li><a href="#recipes" class="nav-link"><i class="fa-solid fa-utensils"></i> Recipes</a></li>
+          <li><a href="#tips" class="nav-link"><i class="fa-solid fa-lightbulb"></i> Tips</a></li>
+          <li><a href="#bmi" class="nav-link"><i class="fa-solid fa-calculator"></i> BMI Calculator</a></li>
+          <li><a href="#quiz" class="nav-link"><i class="fa-solid fa-circle-question"></i> Quiz</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="mobile-hamburger" class="hamburger-btn" aria-label="Open Mobile Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HOME PAGE HERO -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+      </div>
+      
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Transform Your Daily Nutrition</span>
+          <h1 class="hero-title">Fuel Your Body With <span>Healthy Food Habits</span></h1>
+          <p class="hero-subtitle">"Let food be thy medicine, and medicine be thy food." — Hippocrates. Discover wholesome Indian meals, smart hydration trackers, and customized weekly planning for a vibrant life.</p>
+          
+          <div class="hero-quote-box glass-card">
+            <i class="fa-solid fa-quote-left quote-icon"></i>
+            <p id="dynamic-quote">"Eating healthy food isn't a temporary diet; it's a lifelong relationship with your body."</p>
+          </div>
+
+          <div class="hero-cta-buttons">
+            <a href="#recipes" class="btn btn-primary btn-glow">
+              <i class="fa-solid fa-book-open"></i> Explore Healthy Recipes
+            </a>
+            <a href="#meal-planner" class="btn btn-secondary glass-btn">
+              <i class="fa-solid fa-calendar-plus"></i> Plan Weekly Meals
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <div class="hero-main-card glass-card">
+              <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="Fresh Healthy Salad Bowl" class="hero-img">
+              <div class="hero-floating-badge badge-top-right">
+                <i class="fa-solid fa-fire text-orange"></i>
+                <div>
+                  <strong>100% Wholesome</strong>
+                  <span>Nutrient-Dense Indian Foods</span>
+                </div>
+              </div>
+              <div class="hero-floating-badge badge-bottom-left">
+                <i class="fa-solid fa-heart-pulse text-green"></i>
+                <div>
+                  <strong>Active Wellness</strong>
+                  <span>Energy & Immunity Boost</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Statistics Strip -->
+      <div class="container stats-container">
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-icon-wrapper green-icon">
+              <i class="fa-solid fa-droplet"></i>
+            </div>
+            <div class="stat-info">
+              <h3 class="counter" data-target="2500">0</h3><span>ml</span>
+              <p>Daily Water Intake Target</p>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon-wrapper orange-icon">
+              <i class="fa-solid fa-apple-whole"></i>
+            </div>
+            <div class="stat-info">
+              <h3 class="counter" data-target="100">0</h3><span>%</span>
+              <p>Balanced Meal Satisfaction</p>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon-wrapper teal-icon">
+              <i class="fa-solid fa-bowl-rice"></i>
+            </div>
+            <div class="stat-info">
+              <h3 class="counter" data-target="25">0</h3><span>+</span>
+              <p>Authentic Healthy Indian Recipes</p>
+            </div>
+          </div>
+
+          <div class="stat-card glass-card">
+            <div class="stat-icon-wrapper purple-icon">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <div class="stat-info">
+              <h3 class="counter" data-target="10000">0</h3><span>+</span>
+              <p>Happy Daily Fitness Trackers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT HEALTHY FOOD HABITS -->
+    <section id="about" class="section-padding section-alt-bg">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Science Of Nutrition</span>
+          <h2 class="section-title">Understanding Healthy Food Habits</h2>
+          <p class="section-description">A balanced diet is not about strict limitations or staying unrealistically thin; it’s about feeling great, having more energy, and strengthening your immunity through mindful choices.</p>
+        </div>
+
+        <!-- Interactive Macro vs Micro Tabs -->
+        <div class="about-tabs-wrapper">
+          <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="tab-balanced">
+              <i class="fa-solid fa-scale-balanced"></i> Balanced Diet
+            </button>
+            <button class="tab-btn" data-tab="tab-macros">
+              <i class="fa-solid fa-bolt"></i> Macronutrients
+            </button>
+            <button class="tab-btn" data-tab="tab-micros">
+              <i class="fa-solid fa-vial"></i> Micronutrients
+            </button>
+            <button class="tab-btn" data-tab="tab-students">
+              <i class="fa-solid fa-user-graduate"></i> Student Tips
+            </button>
+          </div>
+
+          <div class="tab-contents">
+            <!-- Tab 1: Balanced Diet -->
+            <div id="tab-balanced" class="tab-panel active glass-card">
+              <div class="tab-grid">
+                <div class="tab-text">
+                  <h3>What Makes a Diet Truly Balanced?</h3>
+                  <p>A balanced Indian diet delivers the precise ratio of carbohydrates, proteins, healthy fats, fiber, vitamins, and minerals your body needs to function optimally every day.</p>
+                  <ul class="check-list">
+                    <li><i class="fa-solid fa-circle-check"></i> <strong>50% Fruits & Vegetables:</strong> Rich in antioxidants, active enzymes, and dietary fiber.</li>
+                    <li><i class="fa-solid fa-circle-check"></i> <strong>25% Whole Grains:</strong> Millets, brown rice, oats, multigrain roti for sustained glucose release.</li>
+                    <li><i class="fa-solid fa-circle-check"></i> <strong>25% Lean Proteins:</strong> Moong dal, sprouts, paneer, chana, and lentils for cellular repair.</li>
+                  </ul>
+                </div>
+                <div class="tab-image">
+                  <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=700&q=80" alt="Balanced Nutrition Food Plate" class="rounded-img">
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Macronutrients -->
+            <div id="tab-macros" class="tab-panel glass-card">
+              <div class="tab-grid">
+                <div class="tab-text">
+                  <h3>The Power Trio: Macronutrients</h3>
+                  <p>Macronutrients provide the energy (calories) necessary for daily activity and physiological repair.</p>
+                  <div class="nutrient-cards-mini">
+                    <div class="mini-card green-border">
+                      <i class="fa-solid fa-wheat-awn"></i>
+                      <h4>Carbohydrates (45-65%)</h4>
+                      <p>Primary fuel source. Choose complex carbs like oats, quinoa, and brown rice.</p>
+                    </div>
+                    <div class="mini-card orange-border">
+                      <i class="fa-solid fa-drumstick-bite"></i>
+                      <h4>Proteins (15-30%)</h4>
+                      <p>Building blocks for muscles & tissues. Found in pulses, seeds, paneer, and eggs.</p>
+                    </div>
+                    <div class="mini-card yellow-border">
+                      <i class="fa-solid fa-oil-can"></i>
+                      <h4>Healthy Fats (20-35%)</h4>
+                      <p>Supports hormone production. Derived from almonds, walnuts, seeds, and cold-pressed oils.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-image">
+                  <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" alt="Macronutrients Rich Meal" class="rounded-img">
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Micronutrients -->
+            <div id="tab-micros" class="tab-panel glass-card">
+              <div class="tab-grid">
+                <div class="tab-text">
+                  <h3>Vitamins & Minerals: Essential Sparks</h3>
+                  <p>Though required in smaller quantities, micronutrients are critical for metabolic reactions, immunity, and brain vitality.</p>
+                  <ul class="check-list">
+                    <li><i class="fa-solid fa-circle-check"></i> <strong>Iron:</strong> Spinach, beetroot, and jaggery prevent anemia and fatigue.</li>
+                    <li><i class="fa-solid fa-circle-check"></i> <strong>Calcium & Vitamin D:</strong> Curd, buttermilk, and morning sunlight protect bone health.</li>
+                    <li><i class="fa-solid fa-circle-check"></i> <strong>Vitamin C:</strong> Amla, lemon water, and guavas strengthen immune defense.</li>
+                  </ul>
+                </div>
+                <div class="tab-image">
+                  <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=80" alt="Fresh Fruits Rich in Vitamins" class="rounded-img">
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Student Tips -->
+            <div id="tab-students" class="tab-panel glass-card">
+              <div class="tab-grid">
+                <div class="tab-text">
+                  <h3>Smart Eating Guide for Students</h3>
+                  <p>Long study hours and late nights require sharp focus and constant energy without heavy sugar crashes.</p>
+                  <div class="tips-pill-grid">
+                    <div class="tip-pill"><i class="fa-solid fa-brain text-green"></i> <strong>Brain Food:</strong> Snack on roasted makhana & almonds during study breaks.</div>
+                    <div class="tip-pill"><i class="fa-solid fa-ban text-orange"></i> <strong>Skip Sugary Drinks:</strong> Replace packaged juices with fresh buttermilk or coconut water.</div>
+                    <div class="tip-pill"><i class="fa-solid fa-clock text-teal"></i> <strong>Never Skip Breakfast:</strong> Grab quick Vegetable Poha or Oats Idli before classes.</div>
+                  </div>
+                </div>
+                <div class="tab-image">
+                  <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80" alt="Healthy Student Meal Bowl" class="rounded-img">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food Pyramid Visual Guide -->
+        <div class="pyramid-container glass-card">
+          <div class="pyramid-header">
+            <h3><i class="fa-solid fa-layer-group text-green"></i> The Daily Food Pyramid Infographic</h3>
+            <p>Visual guidance on daily portion weights for sustainable wellness</p>
+          </div>
+          <div class="pyramid-visual">
+            <div class="pyramid-tier tier-4" data-tier="Fats & Sugars (Eat Sparingly)">
+              <span>Fats, Oils & Natural Sweets (Ghee, Jaggery, Nuts) - Small Portions</span>
+            </div>
+            <div class="pyramid-tier tier-3" data-tier="Proteins & Dairy (2-3 Servings)">
+              <span>Proteins & Dairy (Moong Dal, Paneer, Curd, Sprouts, Chana)</span>
+            </div>
+            <div class="pyramid-tier tier-2" data-tier="Vegetables & Fruits (4-5 Servings)">
+              <span>Vegetables & Fresh Seasonal Fruits (Leafy Greens, Amla, Berries)</span>
+            </div>
+            <div class="pyramid-tier tier-1" data-tier="Whole Grains & Water (Base Layer)">
+              <span>Base Layer: Whole Grains (Millets, Ragi, Oats, Brown Rice) & 8+ Water Glasses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WATER REMINDER -->
+    <section id="water-reminder" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Stay Hydrated</span>
+          <h2 class="section-title">Interactive Daily Water Tracker</h2>
+          <p class="section-description">Proper hydration improves digestion, skin health, and energy levels. Track your daily hydration progress glass by glass!</p>
+        </div>
+
+        <div class="water-tracker-wrapper glass-card">
+          <div class="water-header-row">
+            <div class="water-goal-selector">
+              <label for="water-goal-input"><i class="fa-solid fa-bullseye"></i> Set Daily Goal:</label>
+              <select id="water-goal-input" class="custom-select">
+                <option value="6">6 Glasses (1.5 Liters)</option>
+                <option value="8" selected>8 Glasses (2.0 Liters) - Recommended</option>
+                <option value="10">10 Glasses (2.5 Liters)</option>
+                <option value="12">12 Glasses (3.0 Liters)</option>
+              </select>
+            </div>
+
+            <div class="streak-badge">
+              <i class="fa-solid fa-fire text-orange"></i>
+              <span>Daily Streak: <strong id="water-streak-count">0</strong> Days</span>
+            </div>
+          </div>
+
+          <!-- Progress Ring & Glass Count -->
+          <div class="water-progress-section">
+            <div class="progress-ring-container">
+              <svg class="progress-ring" width="180" height="180">
+                <circle class="progress-ring-circle-bg" stroke="#e6f4ea" stroke-width="12" fill="transparent" r="75" cx="90" cy="90"/>
+                <circle id="water-progress-circle" class="progress-ring-circle" stroke="#2e7d32" stroke-width="12" stroke-dasharray="471" stroke-dashoffset="471" stroke-linecap="round" fill="transparent" r="75" cx="90" cy="90"/>
+              </svg>
+              <div class="progress-text">
+                <span id="water-percentage" class="percentage-val">0%</span>
+                <span id="water-fraction" class="fraction-val">0 / 8 Glasses</span>
+              </div>
+            </div>
+
+            <div class="water-status-message">
+              <h3 id="water-motto">Ready to start drinking?</h3>
+              <p id="water-submotto">Click on a glass icon below every time you finish 250ml of water!</p>
+            </div>
+          </div>
+
+          <!-- Clickable Water Glasses Grid -->
+          <div id="glasses-grid" class="glasses-grid">
+            <!-- Dynamically populated glasses -->
+          </div>
+
+          <!-- Water Actions -->
+          <div class="water-actions">
+            <button id="reset-water-btn" class="btn btn-secondary glass-btn">
+              <i class="fa-solid fa-rotate-right"></i> Reset Progress
+            </button>
+            <button id="quick-add-glass-btn" class="btn btn-primary">
+              <i class="fa-solid fa-plus"></i> Drink 1 Glass Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WEEKLY MEAL PLANNER -->
+    <section id="meal-planner" class="section-padding section-alt-bg">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Organize Your Diet</span>
+          <h2 class="section-title">Weekly Indian Meal Planner</h2>
+          <p class="section-description">Plan your meals for Monday through Sunday to avoid last-minute junk food ordering. Customize, edit, and print your weekly plan!</p>
+        </div>
+
+        <div class="planner-toolbar glass-card">
+          <div class="planner-info">
+            <i class="fa-solid fa-calendar-check text-green"></i>
+            <span>Interactive Weekly Schedule (Auto-saved to local browser storage)</span>
+          </div>
+          <div class="planner-buttons">
+            <button id="clear-planner-btn" class="btn btn-danger-outline btn-sm">
+              <i class="fa-solid fa-trash-can"></i> Clear All
+            </button>
+            <button id="download-planner-btn" class="btn btn-secondary btn-sm glass-btn">
+              <i class="fa-solid fa-download"></i> Save as File
+            </button>
+            <button id="print-planner-btn" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-print"></i> Print Schedule
+            </button>
+          </div>
+        </div>
+
+        <!-- Planner Days Navigation Tabs for Mobile & Desktop Grid -->
+        <div id="planner-calendar-container" class="planner-calendar-container">
+          <!-- Dynamically generated Calendar Grid for Monday-Sunday -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HEALTHY INDIAN RECIPES -->
+    <section id="recipes" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Nutritious & Delicious</span>
+          <h2 class="section-title">Healthy Indian Recipes</h2>
+          <p class="section-description">Handpicked authentic Indian dishes high in protein, rich in fiber, and low in saturated fats.</p>
+        </div>
+
+        <!-- Recipe Controls: Search & Category Filter Pills -->
+        <div class="recipe-controls-wrapper glass-card">
+          <div class="search-box-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="recipe-search-input" placeholder="Search recipes by name or ingredient (e.g. Poha, Khichdi, Oats)..." class="recipe-search-input">
+          </div>
+
+          <div class="category-pills" id="category-pills">
+            <button class="pill-btn active" data-category="All">All Recipes (25)</button>
+            <button class="pill-btn" data-category="Breakfast">Healthy Breakfast</button>
+            <button class="pill-btn" data-category="Lunch">Healthy Lunch</button>
+            <button class="pill-btn" data-category="Dinner">Healthy Dinner</button>
+            <button class="pill-btn" data-category="Snacks">Healthy Snacks</button>
+            <button class="pill-btn" data-category="Drinks">Healthy Drinks</button>
+            <button class="pill-btn favorite-pill" data-category="Favorites"><i class="fa-solid fa-heart text-orange"></i> My Favorites</button>
+          </div>
+        </div>
+
+        <!-- Recipes Cards Grid -->
+        <div id="recipes-grid" class="recipes-grid">
+          <!-- Dynamically filled with 25 recipe cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: HEALTHY TIPS & EDUCATION -->
+    <section id="tips" class="section-padding section-alt-bg">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Habits For Life</span>
+          <h2 class="section-title">Daily Nutrition & Wellness Tips</h2>
+          <p class="section-description">Small daily choices compound into massive health transformations over time.</p>
+        </div>
+
+        <!-- Tips Highlights Grid -->
+        <div class="tips-grid">
+          <div class="tip-card glass-card">
+            <div class="tip-card-icon green-bg">
+              <i class="fa-solid fa-apple-whole"></i>
+            </div>
+            <h3>Eat Rainbow Colors</h3>
+            <p>Incorporate yellow (turmeric), green (spinach, palak), red (carrots, tomatoes), and purple (eggplant) foods daily to ensure a complete spectrum of phytonutrients.</p>
+          </div>
+
+          <div class="tip-card glass-card">
+            <div class="tip-card-icon blue-bg">
+              <i class="fa-solid fa-faucet-drip"></i>
+            </div>
+            <h3>Hydrate Before Meals</h3>
+            <p>Drink a warm glass of water 30 minutes before eating to kickstart gastric enzymes and prevent overeating during main meals.</p>
+          </div>
+
+          <div class="tip-card glass-card">
+            <div class="tip-card-icon orange-bg">
+              <i class="fa-solid fa-clock font-lg"></i>
+            </div>
+            <h3>Follow the 80/20 Rule</h3>
+            <p>Eat mindfully until your stomach is 80% full. It takes about 20 minutes for your brain to receive satiety signals from the stomach.</p>
+          </div>
+
+          <div class="tip-card glass-card">
+            <div class="tip-card-icon purple-bg">
+              <i class="fa-solid fa-bed"></i>
+            </div>
+            <h3>Early Dinner Buffer</h3>
+            <p>Finish your dinner at least 2 to 3 hours before sleep to reduce acid reflux and improve overnight cellular recovery.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Healthy Schedule Timeline -->
+        <div class="schedule-container glass-card">
+          <h3 class="schedule-title"><i class="fa-solid fa-regular fa-clock text-green"></i> Ideal Daily Indian Meal & Hydration Schedule</h3>
+          
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-time">07:00 AM</div>
+              <div class="timeline-content">
+                <h4>Morning Awakening</h4>
+                <p>1 Glass Warm Lemon Water or Amla Juice + 5 Soaked Almonds & 2 Walnuts.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time">08:30 AM</div>
+              <div class="timeline-content">
+                <h4>Nourishing Breakfast</h4>
+                <p>Moong Dal Chilla or Oats Idli with mint chutney + 1 cup green tea.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time">01:00 PM</div>
+              <div class="timeline-content">
+                <h4>Balanced Lunch</h4>
+                <p>Brown Rice Rajma or Dal Khichdi + Cucumber Salad + Fresh Buttermilk (Chaas).</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time">05:00 PM</div>
+              <div class="timeline-content">
+                <h4>Evening Energy Boost</h4>
+                <p>Roasted Makhana or Sprouts Chaat + Coconut Water.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time">08:00 PM</div>
+              <div class="timeline-content">
+                <h4>Light & Early Dinner</h4>
+                <p>Vegetable Daliya or Soup with Multigrain Roti & Palak Sabzi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Swap Junk Food Section -->
+        <div class="swap-section glass-card">
+          <div class="swap-header">
+            <h3><i class="fa-solid fa-arrows-rotate text-orange"></i> Smart Food Swaps: Replace Junk With Flavorful Health</h3>
+            <p>Click on any junk food item to see its instant nutritious upgrade!</p>
+          </div>
+
+          <div class="swap-grid">
+            <div class="swap-card" onclick="this.classList.toggle('flipped')">
+              <div class="swap-card-inner">
+                <div class="swap-front red-gradient">
+                  <i class="fa-solid fa-burger"></i>
+                  <h4>Deep-Fried Potato Chips</h4>
+                  <span class="swap-hint">Click to Swap <i class="fa-solid fa-rotate"></i></span>
+                </div>
+                <div class="swap-back green-gradient">
+                  <i class="fa-solid fa-seedling"></i>
+                  <h4>Roasted Makhana / Chana</h4>
+                  <p>Saves 250 kcal & adds 8g plant protein per serving!</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="swap-card" onclick="this.classList.toggle('flipped')">
+              <div class="swap-card-inner">
+                <div class="swap-front red-gradient">
+                  <i class="fa-solid fa-bottle-droplet"></i>
+                  <h4>Sugary Carbonated Sodas</h4>
+                  <span class="swap-hint">Click to Swap <i class="fa-solid fa-rotate"></i></span>
+                </div>
+                <div class="swap-back green-gradient">
+                  <i class="fa-solid fa-whiskey-wrapper"></i>
+                  <h4>Fresh Spiced Buttermilk</h4>
+                  <p>Zero refined sugar, rich in natural gut probiotics & electrolytes!</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="swap-card" onclick="this.classList.toggle('flipped')">
+              <div class="swap-card-inner">
+                <div class="swap-front red-gradient">
+                  <i class="fa-solid fa-cookie"></i>
+                  <h4>Processed Bakery Biscuits</h4>
+                  <span class="swap-hint">Click to Swap <i class="fa-solid fa-rotate"></i></span>
+                </div>
+                <div class="swap-back green-gradient">
+                  <i class="fa-solid fa-cubes-stacked"></i>
+                  <h4>Jaggery Peanut Chikki</h4>
+                  <p>Packed with natural iron, healthy fats, and unrefined energy!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: BMI CALCULATOR -->
+    <section id="bmi" class="section-padding">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Track Your Metrics</span>
+          <h2 class="section-title">Instant Body Mass Index (BMI) Calculator</h2>
+          <p class="section-description">Calculate your BMI instantly to discover whether your weight is in a healthy range for your height.</p>
+        </div>
+
+        <div class="bmi-wrapper glass-card">
+          <div class="bmi-grid">
+            <!-- Inputs Column -->
+            <div class="bmi-inputs-column">
+              <h3><i class="fa-solid fa-calculator text-green"></i> Input Your Details</h3>
+              
+              <div class="form-group">
+                <label for="bmi-age"><i class="fa-solid fa-user"></i> Age (years):</label>
+                <input type="number" id="bmi-age" value="25" min="10" max="100" class="custom-input">
+              </div>
+
+              <div class="form-group">
+                <label for="bmi-gender"><i class="fa-solid fa-venus-mars"></i> Gender:</label>
+                <select id="bmi-gender" class="custom-select">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="bmi-height"><i class="fa-solid fa-ruler-vertical"></i> Height (in centimeters):</label>
+                <input type="number" id="bmi-height" placeholder="e.g. 170" value="170" min="50" max="250" class="custom-input">
+              </div>
+
+              <div class="form-group">
+                <label for="bmi-weight"><i class="fa-solid fa-weight-scale"></i> Weight (in kilograms):</label>
+                <input type="number" id="bmi-weight" placeholder="e.g. 68" value="68" min="20" max="250" class="custom-input">
+              </div>
+
+              <button id="calculate-bmi-btn" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-bolt"></i> Calculate BMI Now
+              </button>
+            </div>
+
+            <!-- Result Display Column -->
+            <div class="bmi-result-column">
+              <div id="bmi-initial-state" class="bmi-placeholder">
+                <i class="fa-solid fa-chart-pie placeholder-icon"></i>
+                <p>Fill in your height and weight, then click <strong>Calculate BMI Now</strong> to view instant health category and custom meal guidance.</p>
+              </div>
+
+              <div id="bmi-result-card" class="bmi-result-card hidden">
+                <div class="score-display">
+                  <span class="score-label">Your BMI Score</span>
+                  <h2 id="bmi-score-number">23.5</h2>
+                  <div id="bmi-badge" class="bmi-badge category-normal">Normal Weight</div>
+                </div>
+
+                <!-- BMI Visual Gauge Bar -->
+                <div class="bmi-gauge-wrapper">
+                  <div class="gauge-bar">
+                    <div class="bar-segment seg-under" title="Underweight (< 18.5)"></div>
+                    <div class="bar-segment seg-normal" title="Normal (18.5 - 24.9)"></div>
+                    <div class="bar-segment seg-over" title="Overweight (25 - 29.9)"></div>
+                    <div class="bar-segment seg-obese" title="Obese (>= 30)"></div>
+                  </div>
+                  <div id="gauge-pointer" class="gauge-pointer" style="left: 45%;"></div>
+                  <div class="gauge-labels">
+                    <span>16.0</span>
+                    <span>18.5</span>
+                    <span>25.0</span>
+                    <span>30.0</span>
+                    <span>40.0</span>
+                  </div>
+                </div>
+
+                <div class="bmi-advice-box">
+                  <h4><i class="fa-solid fa-circle-info text-green"></i> Tailored Dietary Suggestion:</h4>
+                  <p id="bmi-advice-text">Your BMI is in the healthy range! Maintain your current routine by enjoying balanced Indian meals rich in fiber and adequate water hydration.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: FOOD QUIZ -->
+    <section id="quiz" class="section-padding section-alt-bg">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Test Your Knowledge</span>
+          <h2 class="section-title">Interactive Nutrition & Food Quiz</h2>
+          <p class="section-description">Test your awareness of vitamins, minerals, calorie intake, and healthy eating habits in 10 quick questions!</p>
+        </div>
+
+        <div class="quiz-container glass-card" id="quiz-card">
+          <!-- Quiz Header -->
+          <div class="quiz-header-bar">
+            <div class="quiz-progress-text">
+              Question <span id="quiz-current-num">1</span> of <span id="quiz-total-num">10</span>
+            </div>
+            <div class="quiz-score-badge">
+              Score: <span id="quiz-live-score">0</span> / 10
+            </div>
+          </div>
+
+          <!-- Quiz Progress Bar -->
+          <div class="quiz-progress-track">
+            <div id="quiz-progress-fill" class="quiz-progress-fill" style="width: 10%;"></div>
+          </div>
+
+          <!-- Question Content -->
+          <div class="quiz-question-box">
+            <h3 id="quiz-question-text">Loading Question...</h3>
+            <div id="quiz-options-container" class="quiz-options-container">
+              <!-- Dynamically rendered 4 choice buttons -->
+            </div>
+
+            <!-- Feedback explanation -->
+            <div id="quiz-feedback-box" class="quiz-feedback-box hidden">
+              <div id="quiz-feedback-status" class="feedback-status"></div>
+              <p id="quiz-explanation-text"></p>
+            </div>
+          </div>
+
+          <!-- Navigation Controls -->
+          <div class="quiz-footer-controls">
+            <button id="quiz-next-btn" class="btn btn-primary hidden">
+              Next Question <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <div class="logo-icon">
+            <i class="fa-solid fa-bowl-food"></i>
+          </div>
+          <span class="logo-text">Healthy<span>Food</span>Habits</span>
+        </a>
+        <p>Empowering individuals with clean Indian recipes, daily hydration trackers, smart meal scheduling, and evidence-based dietary guidance.</p>
+        <div class="footer-socials">
+          <a href="#home" aria-label="Leaf Icon"><i class="fa-solid fa-leaf"></i></a>
+          <a href="#home" aria-label="Heart Icon"><i class="fa-solid fa-heart"></i></a>
+          <a href="#home" aria-label="Wheat Icon"><i class="fa-solid fa-wheat-awn"></i></a>
+          <a href="#home" aria-label="Water Icon"><i class="fa-solid fa-droplet"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+          <li><a href="#about"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+          <li><a href="#water-reminder"><i class="fa-solid fa-chevron-right"></i> Water Reminder</a></li>
+          <li><a href="#meal-planner"><i class="fa-solid fa-chevron-right"></i> Weekly Meal Planner</a></li>
+          <li><a href="#recipes"><i class="fa-solid fa-chevron-right"></i> Healthy Indian Recipes</a></li>
+          <li><a href="#bmi"><i class="fa-solid fa-chevron-right"></i> BMI Calculator</a></li>
+          <li><a href="#quiz"><i class="fa-solid fa-chevron-right"></i> Food Quiz</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-features">
+        <h4>Wellness Features</h4>
+        <ul>
+          <li><i class="fa-solid fa-check text-green"></i> 25 Authentic Healthy Indian Recipes</li>
+          <li><i class="fa-solid fa-check text-green"></i> Smart Water Tracker & Daily Streaks</li>
+          <li><i class="fa-solid fa-check text-green"></i> Printable 7-Day Meal Schedule</li>
+          <li><i class="fa-solid fa-check text-green"></i> Instant BMI Health Guidance</li>
+          <li><i class="fa-solid fa-check text-green"></i> Nutrition Quiz & Certificate</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; 2026 Healthy Food Habits. All rights reserved. Crafted with care for mind, body, and soul.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll To Top Button -->
+  <button id="scroll-to-top" class="scroll-to-top-btn" aria-label="Scroll to top of page">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- MODAL: RECIPE DETAILS POPUP -->
+  <div id="recipe-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card">
+      <button id="close-recipe-modal" class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      <div class="modal-body" id="recipe-modal-body">
+        <!-- Content inserted dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QUIZ CERTIFICATE POPUP -->
+  <div id="certificate-modal" class="modal-overlay hidden">
+    <div class="modal-card certificate-card glass-card">
+      <button id="close-cert-modal" class="modal-close-btn" aria-label="Close Certificate">&times;</button>
+      <div class="certificate-container" id="certificate-print-area">
+        <div class="cert-border">
+          <div class="cert-header">
+            <i class="fa-solid fa-award cert-icon"></i>
+            <h2>Certificate of Nutritional Excellence</h2>
+            <p>This certificate is proudly presented to</p>
+          </div>
+          <div class="cert-body">
+            <h1 id="cert-user-name">Healthy Eater</h1>
+            <p>For successfully completing the <strong>Healthy Food Habits Nutrition Quiz</strong> with an impressive score of <strong id="cert-score">10/10</strong>!</p>
+          </div>
+          <div class="cert-footer">
+            <div class="cert-sign">
+              <span class="sign-line">Healthy Food Habits Team</span>
+              <small>Authorized Nutritionist Badge</small>
+            </div>
+            <div class="cert-date">
+              <span id="cert-current-date">July 24, 2026</span>
+              <small>Date Issued</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-actions">
+        <input type="text" id="user-cert-name" placeholder="Enter your full name for certificate..." class="custom-input">
+        <button id="print-cert-btn" class="btn btn-primary">
+          <i class="fa-solid fa-print"></i> Print / Save Certificate
+        </button>
+        <button id="restart-quiz-btn" class="btn btn-secondary glass-btn">
+          <i class="fa-solid fa-rotate-left"></i> Retake Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Script File -->
+  <script src="script.js"></script>
+</body>
+</html>
